@@ -1,0 +1,20 @@
+## .NET Core
+**/[Bb]in/
+**/[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Node & Next.js
+**/node_modules/
+**/.next/
+**/out/
+.env*.local
+
+## OS Files
+Thumbs.db
+.DS_Store
+
+## Docker & Misc
+*.log

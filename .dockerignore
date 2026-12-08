@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/.next/
+**/out/
+**/.git/
+referencia-visual-front/
+tests/
+docs/
+*.md

@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Libre+Caslon+Display&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #17362c;
+  --color-cream: #f5f0e5;
+  --color-sand: #e6dfd0;
+  --color-sage: #afbd9d;
+  --color-rust: #a84e31;
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Libre Caslon Display", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-forest);
+    color: var(--color-cream);
+  }
+}

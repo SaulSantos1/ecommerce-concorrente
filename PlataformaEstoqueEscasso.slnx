@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/PaymentGateway/">
+    <Project Path="src/Services/PaymentGateway/PaymentGateway.API/PaymentGateway.API.csproj" />
+  </Folder>
+  <Folder Name="/src/Services/Store/">
+    <Project Path="src/Services/Store/Store.API/Store.API.csproj" />
+    <Project Path="src/Services/Store/Store.Domain/Store.Domain.csproj" />
+    <Project Path="src/Services/Store/Store.Infrastructure/Store.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Store.Domain.Tests/Store.Domain.Tests.csproj" />
+    <Project Path="tests/Store.IntegrationTests/Store.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

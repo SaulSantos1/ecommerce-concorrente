@@ -1,0 +1,199 @@
+{
+  "Scenario1_CatalogRead": {
+    "Scenario": "Cen\u00E1rio 1 \u2014 Consulta Concorrente ao Cat\u00E1logo (GET /api/catalog)",
+    "TotalRequests": 500,
+    "Concurrency": 50,
+    "TotalDurationMs": 896.42,
+    "ThroughputRps": 557.77,
+    "StatusCodes": {
+      "200": 500
+    },
+    "Outcomes": {
+      "CATALOG_OK": 500
+    },
+    "LatencyMs": {
+      "Count": 500,
+      "Min": 2.55,
+      "Avg": 85.66,
+      "P50": 40.66,
+      "P90": 193.51,
+      "P95": 454.94,
+      "P99": 533.3,
+      "Max": 643
+    }
+  },
+  "Scenario2_FlashSale": {
+    "Summary": {
+      "Scenario": "Cen\u00E1rio 2 \u2014 Disputa Extrema Flash Sale (POST /api/checkout)",
+      "TotalRequests": 200,
+      "Concurrency": 200,
+      "TotalDurationMs": 1338.94,
+      "ThroughputRps": 149.37,
+      "StatusCodes": {
+        "422": 189,
+        "500": 1,
+        "200": 10
+      },
+      "Outcomes": {
+        "OUT_OF_STOCK": 189,
+        "OTHER_500": 1,
+        "CONFIRMED": 10
+      },
+      "LatencyMs": {
+        "Count": 200,
+        "Min": 411.12,
+        "Avg": 622.57,
+        "P50": 499.35,
+        "P90": 939.78,
+        "P95": 1178.47,
+        "P99": 1262.77,
+        "Max": 1290.54
+      }
+    },
+    "ConfirmedLatency": {
+      "Count": 10,
+      "Min": 1177.42,
+      "Avg": 1210.63,
+      "P50": 1178.25,
+      "P90": 1263.56,
+      "P95": 1267.52,
+      "P99": 1270.68,
+      "Max": 1271.47
+    },
+    "OutOfStockLatency": {
+      "Count": 189,
+      "Min": 411.12,
+      "Avg": 588.14,
+      "P50": 488.92,
+      "P90": 888.26,
+      "P95": 931.42,
+      "P99": 1206.53,
+      "Max": 1290.54
+    },
+    "DatabaseAudit": {
+      "InitialStock": 10,
+      "FinalStock": 0,
+      "ConfirmedOrdersInDb": 10,
+      "ReservationReleasedInDb": 0,
+      "OversoldUnits": 0,
+      "InvariantRN01Valid": true
+    }
+  },
+  "Scenario3_CompensationRN06": {
+    "Wave1Summary": {
+      "Scenario": "Cen\u00E1rio 3 (Onda 1) \u2014 60 Concorrentes com Falhas de Pagamento",
+      "TotalRequests": 60,
+      "Concurrency": 60,
+      "TotalDurationMs": 810.03,
+      "ThroughputRps": 74.07,
+      "StatusCodes": {
+        "200": 15,
+        "422": 45
+      },
+      "Outcomes": {
+        "CONFIRMED": 15,
+        "OUT_OF_STOCK": 40,
+        "PAYMENT_REJECTED": 5
+      },
+      "LatencyMs": {
+        "Count": 60,
+        "Min": 284.13,
+        "Avg": 462.84,
+        "P50": 461.08,
+        "P90": 575.86,
+        "P95": 641.59,
+        "P99": 698.86,
+        "Max": 734.85
+      }
+    },
+    "PaymentRejectedLatency": {
+      "Count": 5,
+      "Min": 456.71,
+      "Avg": 551.99,
+      "P50": 555.93,
+      "P90": 612.27,
+      "P95": 626.65,
+      "P99": 638.16,
+      "Max": 641.03
+    },
+    "AfterWave1Audit": {
+      "InitialStock": 15,
+      "StockRemainingAfterWave1": 0,
+      "ConfirmedAfterWave1": 15,
+      "ReservationReleasedAfterWave1": 5,
+      "InvariantHoldsAfterWave1": true
+    },
+    "AfterWave2FinalAudit": {
+      "FinalStock": 0,
+      "FinalConfirmed": 15,
+      "FinalReservationReleased": 5,
+      "InvariantRN01Valid": true
+    }
+  },
+  "Scenario4_MixedWorkload": {
+    "OverallSummary": {
+      "Scenario": "Cen\u00E1rio 4 \u2014 Carga Mista (80% Cat\u00E1logo / 20% Checkout)",
+      "TotalRequests": 500,
+      "Concurrency": 40,
+      "TotalDurationMs": 965.88,
+      "ThroughputRps": 517.66,
+      "StatusCodes": {
+        "200": 438,
+        "422": 62
+      },
+      "Outcomes": {
+        "GET_CATALOG": 400,
+        "CHECKOUT_CONFIRMED": 38,
+        "CHECKOUT_OUT_OF_STOCK": 52,
+        "CHECKOUT_PAYMENT_REJECTED": 10
+      },
+      "LatencyMs": {
+        "Count": 500,
+        "Min": 1.45,
+        "Avg": 60.91,
+        "P50": 6.78,
+        "P90": 216.14,
+        "P95": 391.71,
+        "P99": 721.9,
+        "Max": 878.91
+      }
+    },
+    "CatalogLatency": {
+      "Count": 400,
+      "Min": 1.45,
+      "Avg": 11.1,
+      "P50": 5.52,
+      "P90": 26.98,
+      "P95": 50.64,
+      "P99": 70.47,
+      "Max": 85.92
+    },
+    "CheckoutConfirmedLatency": {
+      "Count": 38,
+      "Min": 183.21,
+      "Avg": 320.76,
+      "P50": 264.07,
+      "P90": 483.87,
+      "P95": 607.9,
+      "P99": 654.52,
+      "Max": 668.64
+    },
+    "CheckoutOutOfStockLatency": {
+      "Count": 52,
+      "Min": 5.26,
+      "Avg": 140.15,
+      "P50": 64.51,
+      "P90": 386.89,
+      "P95": 662.68,
+      "P99": 727.24,
+      "Max": 740.34
+    },
+    "DatabaseAudit": {
+      "InitialStock": 40,
+      "FinalStock": 2,
+      "ConfirmedOrdersInDb": 38,
+      "ReservationReleasedInDb": 10,
+      "InvariantRN01Valid": true
+    }
+  }
+}

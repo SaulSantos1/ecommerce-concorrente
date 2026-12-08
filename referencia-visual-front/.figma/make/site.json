@@ -1,0 +1,10 @@
+{
+  "description": "Grupo Café is a simple e-commerce platform that showcases three coffee products, featuring a mini cart and a streamlined checkout process for easy purchasing.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
